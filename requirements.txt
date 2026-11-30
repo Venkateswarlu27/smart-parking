@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+httpx
+certifi
+python-dotenv
+pydantic

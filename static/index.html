@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Parking Finder</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12203a;--mut:#5d6b82;--line:#dfe4ec;--sign:#1456d6}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:15px/1.45 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#map{position:fixed;inset:0}
+aside{position:fixed;z-index:1000;top:16px;left:16px;bottom:16px;width:410px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(18,32,58,.2);display:flex;flex-direction:column;overflow:hidden}
+header{padding:18px 20px 16px;background:var(--sign);color:#fff}
+h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;display:flex;gap:10px;align-items:center}
+.p{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#fff;color:var(--sign);font-weight:700}
+header p{margin:6px 0 0;opacity:.88;font-size:13px}
+.body{overflow:auto;padding:4px 20px 16px;flex:1}
+label,.lab{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input[type=text],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--sign);outline-offset:1px}
+.inrow{display:flex;gap:8px}
+#loc{white-space:nowrap;border:1px solid var(--sign);color:var(--sign);background:#fff;border-radius:10px;padding:0 12px;font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+#loc:hover{background:#f1f5fd}
+.sg{border-radius:10px}.sg button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:8px 4px;border-bottom:1px solid var(--line);font:inherit;font-size:13px;cursor:pointer}.sg em{font-style:normal;font-weight:600;color:var(--sign);white-space:nowrap}
+.sg button:hover{background:#f1f5fd}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0;font-weight:400}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+#hr{font-size:26px;font-weight:700}#cg{font-size:13px;color:var(--mut)}
+#clock{display:flex;gap:3px;align-items:flex-end;height:56px;margin-top:6px}
+#clock button{flex:1;border:0;border-radius:3px;padding:0;cursor:pointer;opacity:.5}
+#clock button.on{opacity:1;outline:2px solid var(--ink);outline-offset:2px}
+.sl{display:grid;grid-template-columns:92px 1fr 26px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.sl output{font-weight:700;text-align:right;color:var(--sign)}
+input[type=range]{width:100%;accent-color:var(--sign)}
+.opts{display:flex;gap:16px;margin-top:12px;font-size:14px;flex-wrap:wrap}.opts label{margin:0;font-weight:400;display:flex;gap:6px;align-items:center}
+#go{width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+#go:hover{background:var(--sign)}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;cursor:pointer}
+.card.on{border-color:var(--sign);box-shadow:0 0 0 3px rgba(20,86,214,.14)}
+.card h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.best{background:#e7f6ec;color:#15803d;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:#eef1f6;margin:9px 0}.bar i{display:block;height:100%;border-radius:3px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}.chips b{color:var(--ink)}
+#msg{font-size:14px;color:var(--mut);margin-top:14px}#msg.warn{color:#b45309}
+.dot{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid #fff;color:#fff;font:700 12px "Bricolage Grotesque",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+@media(max-width:760px){aside{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:58vh}}
+</style></head><body>
+<div id="map"></div>
+<aside>
+<header><h1><span class="p">P</span>Smart Parking Finder</h1><p>Rank nearby lots by drive time, walk, space and traffic.</p></header>
+<div class="body">
+<label for="o">Starting point</label>
+<div class="inrow"><input id="o" type="text" placeholder="Type a place name" autocomplete="off"><button id="loc" type="button">Use my location</button></div>
+<div class="sg" id="sgo"></div>
+<label for="q">Destination</label>
+<input id="q" type="text" placeholder="Type a place name" autocomplete="off">
+<div class="sg" id="sgd"></div>
+<p class="hint">Destination suggestions are sorted nearest to your starting point. You can also click the map to set the start.</p>
+<div class="row" style="margin-top:16px"><span class="lab" style="margin:0">Time of day</span><span id="cg"></span></div>
+<div class="row"><span id="hr"></span><span class="hint" style="margin:0">tap a bar</span></div>
+<div id="clock"></div>
+<div class="opts">
+<label><input type="checkbox" id="wk"> Weekend</label>
+<label><input type="checkbox" id="live" disabled><span id="livel">Live traffic (checking…)</span></label></div>
+<label for="rad">Search radius</label>
+<select id="rad"><option value="300">300 m</option><option value="500" selected>500 m</option><option value="800">800 m</option><option value="1200">1.2 km</option></select>
+<div class="lab">What matters most <span class="hint">0 = ignore, 10 = very important</span></div>
+<div class="sl"><span>Drive time</span><input type="range" id="w_drive" min="0" max="10" value="3"><output id="v_drive"></output></div>
+<div class="sl"><span>Short walk</span><input type="range" id="w_walk" min="0" max="10" value="3"><output id="v_walk"></output></div>
+<div class="sl"><span>Free spaces</span><input type="range" id="w_avail" min="0" max="10" value="3"><output id="v_avail"></output></div>
+<div class="sl"><span>Less traffic</span><input type="range" id="w_cong" min="0" max="10" value="1"><output id="v_cong"></output></div>
+<button id="go">Find parking</button>
+<div id="msg"></div><div id="out"></div>
+<p class="hint">* capacity estimated from lot area (25 m² per car), not yet counted on site. Free spaces are simulated from a time-of-day demand model. Map © OpenStreetMap contributors.</p>
+</div></aside>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const H=[1,1,1,1,1,1.1,1.3,1.7,2,1.9,1.5,1.3,1.3,1.2,1.1,1.2,1.5,1.9,2.1,1.9,1.5,1.2,1.1,1];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const map=L.map("map",{zoomControl:false}).setView([20.59,78.96],5);
+L.control.zoom({position:"bottomright"}).addTo(map);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:19}).addTo(map);
+const S={o:null,d:null,hour:new Date().getHours()};
+const pts=L.layerGroup().addTo(map),mk=L.layerGroup().addTo(map),rt=L.layerGroup().addTo(map);let res=[];
+const dot=(ll,c,t)=>L.marker(ll,{icon:L.divIcon({className:"",html:`<div class="dot" style="background:${c}">${t}</div>`,iconSize:[28,28],iconAnchor:[14,14]})});
+const col=l=>{const r=l.free/l.capacity;return r>.4?"#15803d":r>.15?"#d97706":"#b91c1c"};
+const msg=(t,w)=>{$("#msg").textContent=t;$("#msg").className=w?"warn":""};
+function draw(){pts.clearLayers();S.o&&dot(S.o,"#1456d6","A").addTo(pts);S.d&&dot(S.d,"#12203a","B").addTo(pts)}
+map.on("click",e=>{S.o=[e.latlng.lat,e.latlng.lng];$("#o").value="Point on map";draw()});
+function auto(inp,box,pick,bias){
+ let t,ac,items=[];
+ const close=()=>box.innerHTML="";
+ function choose(i){const x=items[i];if(!x)return;close();inp.value=x.name.split(",")[0];pick([x.lat,x.lon])}
+ inp.addEventListener("input",()=>{clearTimeout(t);const v=inp.value.trim();if(v.length<2)return close();
+  t=setTimeout(async()=>{ac&&ac.abort();ac=new AbortController();const b=bias();
+   try{items=await (await fetch("/api/suggest?q="+encodeURIComponent(v)+(b?`&lat=${b[0]}&lon=${b[1]}`:""),{signal:ac.signal})).json();
+    box.innerHTML=items.map((x,i)=>`<button data-i="${i}"><span>${esc(x.name)}</span>${x.km!=null?`<em>${x.km} km</em>`:""}</button>`).join("")||'<p class="hint">No matches</p>'}
+   catch(e){if(e.name!=="AbortError")msg("Search failed. Check your connection.",1)}},280)});
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter")choose(0);if(e.key==="Escape")close()});
+ box.onclick=e=>{const b=e.target.closest("button");b&&choose(+b.dataset.i)}}
+const mid=()=>{const c=map.getCenter();return [c.lat,c.lng]};
+auto($("#o"),$("#sgo"),ll=>{S.o=ll;draw();map.setView(ll,15)},mid);
+auto($("#q"),$("#sgd"),ll=>{S.d=ll;draw();map.setView(ll,16)},()=>S.o||mid());
+$("#loc").onclick=()=>{
+ if(!navigator.geolocation)return msg("Your browser cannot share location. Search for a place instead.",1);
+ msg("Finding your location…");
+ navigator.geolocation.getCurrentPosition(p=>{S.o=[p.coords.latitude,p.coords.longitude];$("#o").value="My current location";draw();map.setView(S.o,15);msg("")},
+ ()=>msg("Location is blocked. Allow it in your browser, or search for a place instead.",1))};
+["drive","walk","avail","cong"].forEach(k=>{const s=$("#w_"+k),f=()=>$("#v_"+k).textContent=s.value;s.oninput=f;f()});
+const clock=$("#clock");
+H.forEach((v,h)=>{const b=document.createElement("button");b.style.height=(16+(v-1)*34)+"px";b.title=h+":00";b.onclick=()=>{S.hour=h;paint()};clock.append(b)});
+function paint(){[...clock.children].forEach((b,h)=>{b.className=h==S.hour?"on":"";b.style.background=`hsl(${130-(H[h]-1)*115},65%,45%)`});
+const f=1+(H[S.hour]-1)*($("#wk").checked?.6:1);
+$("#hr").textContent=String(S.hour).padStart(2,"0")+":00";
+$("#cg").textContent=(f<1.3?"Light":f<1.7?"Moderate":"Heavy")+" traffic, ×"+f.toFixed(1)}
+$("#wk").onchange=paint;paint();
+fetch("/api/lots").then(r=>r.json()).then(g=>{const lay=L.geoJSON(g,{style:{color:"#1456d6",weight:1.5,fillOpacity:.3},onEachFeature:(f,l)=>l.bindTooltip(f.properties.name+" (about "+f.properties.capacity+" spaces)")}).addTo(map);map.fitBounds(lay.getBounds(),{paddingTopLeft:[450,40],paddingBottomRight:[40,40]})}).catch(()=>{});
+fetch("/api/status").then(r=>r.json()).then(s=>{$("#live").disabled=!s.tomtom;$("#livel").textContent=s.tomtom?"Live traffic (TomTom)":"Live traffic: add TOMTOM_API_KEY to .env, restart";}).catch(()=>{$("#livel").textContent="Live traffic (server not reachable)"});
+let tok=0,Q=null;
+async function sel(i){
+ const t=++tok,l=res[i];
+ document.querySelectorAll(".card").forEach((c,j)=>c.classList.toggle("on",j==i));
+ if(!l.drive_path||!l.walk_path){
+  try{const p=await (await fetch("/api/path?"+new URLSearchParams({olat:Q.origin[0],olon:Q.origin[1],lat:l.lat,lon:l.lon,dlat:Q.dest[0],dlon:Q.dest[1],live:Q.live}))).json();l.drive_path=p.drive_path;l.walk_path=p.walk_path}
+  catch{return msg("Could not load that route.",1)}}
+ if(t!==tok)return;rt.clearLayers();
+ L.polyline(l.drive_path,{color:"#1456d6",weight:5,opacity:.85}).addTo(rt);
+ L.polyline(l.walk_path,{color:"#12203a",weight:4,dashArray:"2 8",lineCap:"round"}).addTo(rt);
+ map.fitBounds(L.latLngBounds([...l.drive_path,...l.walk_path]),{paddingTopLeft:[450,60],paddingBottomRight:[60,60]})}
+function show(d){const demo=d.demo;mk.clearLayers();rt.clearLayers();
+$("#out").innerHTML=res.map((l,i)=>`<div class="card" data-i="${i}"><h3><span>${esc(l.name)}</span>${i?"":'<span class="best">Best match</span>'}</h3>
+<div class="bar"><i style="width:${l.free/l.capacity*100}%;background:${col(l)}"></i></div>
+<div class="chips"><span><b>${l.free}</b> of ${l.capacity}${l.estimated?"*":""} free</span><span>Drive <b>${l.drive_min}</b> min</span><span>Walk <b>${l.walk_m}</b> m (${l.walk_min} min)</span><span>Traffic delay <b>${l.delay_min}</b> min</span><span>Match <b>${l.match}%</b></span></div></div>`).join("");
+if(demo)msg("Demo data: live parking servers could not be reached, so these lots are simulated.",1);
+else msg(res.length?`Traffic: ${res[0].source}. Computed in ${d.ms} ms${d.cached?" (cached)":""}. Tap a lot for its route (solid = drive, dotted = walk).`:"No parking found in this radius. Try a larger one.");
+res.forEach((l,i)=>dot([l.lat,l.lon],col(l),l.free).on("click",()=>sel(i)).addTo(mk));res.length&&sel(0)}
+$("#out").onclick=e=>{const c=e.target.closest(".card");c&&sel(+c.dataset.i)};
+$("#go").onclick=async()=>{
+ if(!S.o)return msg("Set a starting point: search, use your location, or click the map.");
+ if(!S.d)return msg("Search for a destination first.");
+ const k=["drive","walk","avail","cong"],v=k.map(x=>+$("#w_"+x).value),t=v.reduce((a,b)=>a+b,0)||1;
+ msg("Scoring nearby lots…");
+ const body=Q={origin:S.o,dest:S.d,hour:S.hour,weekend:$("#wk").checked,live:$("#live").checked,radius:+$("#rad").value,w:Object.fromEntries(k.map((x,i)=>[x,v[i]/t]))};
+ try{const r=await fetch("/api/recommend",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.detail?JSON.stringify(d.detail):"server error "+r.status)}
+ const d=await r.json();res=d.lots;show(d)}
+ catch(e){msg("Could not load parking data ("+e.message+"). Check the terminal running uvicorn.",1)}};
+</script></body></html>

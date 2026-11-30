@@ -1,0 +1,920 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9142541,
+       19.1360122
+      ],
+      [
+       72.9142407,
+       19.1357622
+      ],
+      [
+       72.9145378,
+       19.1357075
+      ],
+      [
+       72.9145635,
+       19.1359762
+      ],
+      [
+       72.9142541,
+       19.1360122
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L01",
+    "name": "SAC Parking",
+    "capacity": 37,
+    "area_m2": 925,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1358645,
+    "lon": 72.914399
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9147167,
+       19.1343656
+      ],
+      [
+       72.914952,
+       19.13438
+      ],
+      [
+       72.9149456,
+       19.1344253
+      ],
+      [
+       72.9147076,
+       19.1344143
+      ],
+      [
+       72.9147167,
+       19.1343656
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L02",
+    "name": "Central Library Parking1",
+    "capacity": 5,
+    "area_m2": 131,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1343963,
+    "lon": 72.9148305
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9150557,
+       19.1343852
+      ],
+      [
+       72.9151532,
+       19.1343889
+      ],
+      [
+       72.9151466,
+       19.134427
+      ],
+      [
+       72.9150498,
+       19.1344243
+      ],
+      [
+       72.9150557,
+       19.1343852
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L03",
+    "name": "Central Library Parking2",
+    "capacity": 2,
+    "area_m2": 44,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1344063,
+    "lon": 72.9151013
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9142904,
+       19.1338341
+      ],
+      [
+       72.9146849,
+       19.1337617
+      ],
+      [
+       72.9146972,
+       19.1338251
+      ],
+      [
+       72.9142959,
+       19.1339014
+      ],
+      [
+       72.9142904,
+       19.1338341
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L04",
+    "name": "DSSE Parking",
+    "capacity": 12,
+    "area_m2": 310,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1338306,
+    "lon": 72.9144921
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.918517,
+       19.133416
+      ],
+      [
+       72.9186614,
+       19.1333913
+      ],
+      [
+       72.9186618,
+       19.133497
+      ],
+      [
+       72.9185117,
+       19.1335195
+      ],
+      [
+       72.918517,
+       19.133416
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L05",
+    "name": "Food Engineering Lab Parking",
+    "capacity": 7,
+    "area_m2": 178,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.133456,
+    "lon": 72.918588
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9184646,
+       19.133108
+      ],
+      [
+       72.9186623,
+       19.1331209
+      ],
+      [
+       72.9186337,
+       19.1332335
+      ],
+      [
+       72.9184401,
+       19.133216
+      ],
+      [
+       72.9184646,
+       19.133108
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L06",
+    "name": "Rahul Innovation Parking1",
+    "capacity": 10,
+    "area_m2": 256,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1331696,
+    "lon": 72.9185502
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.917966,
+       19.1326066
+      ],
+      [
+       72.9181144,
+       19.1326027
+      ],
+      [
+       72.9180559,
+       19.1329936
+      ],
+      [
+       72.9179027,
+       19.1330002
+      ],
+      [
+       72.917966,
+       19.1326066
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L07",
+    "name": "Rahul Innovation Parking2",
+    "capacity": 27,
+    "area_m2": 684,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1328008,
+    "lon": 72.9180098
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.918187,
+       19.1325393
+      ],
+      [
+       72.9184579,
+       19.1325518
+      ],
+      [
+       72.9184526,
+       19.1326059
+      ],
+      [
+       72.9181706,
+       19.1326
+      ],
+      [
+       72.918187,
+       19.1325393
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L08",
+    "name": "Rahul Innovation Parking3",
+    "capacity": 7,
+    "area_m2": 185,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1325742,
+    "lon": 72.918317
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9180511,
+       19.1320649
+      ],
+      [
+       72.9181506,
+       19.1320614
+      ],
+      [
+       72.9181401,
+       19.1322018
+      ],
+      [
+       72.9180304,
+       19.1322122
+      ],
+      [
+       72.9180511,
+       19.1320649
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L09",
+    "name": "CSRE Front Parking",
+    "capacity": 7,
+    "area_m2": 174,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1321351,
+    "lon": 72.9180931
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.918086,
+       19.1317401
+      ],
+      [
+       72.9182163,
+       19.1317305
+      ],
+      [
+       72.9182101,
+       19.131909
+      ],
+      [
+       72.9180769,
+       19.1319278
+      ],
+      [
+       72.918086,
+       19.1317401
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L10",
+    "name": "Earth Science Parking",
+    "capacity": 11,
+    "area_m2": 279,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1318268,
+    "lon": 72.9181473
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9184087,
+       19.1312902
+      ],
+      [
+       72.9184567,
+       19.1312861
+      ],
+      [
+       72.9184493,
+       19.1314726
+      ],
+      [
+       72.9183932,
+       19.1314756
+      ],
+      [
+       72.9184087,
+       19.1312902
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L11",
+    "name": "Aerospace P1",
+    "capacity": 4,
+    "area_m2": 112,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1313811,
+    "lon": 72.918427
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9187327,
+       19.1307973
+      ],
+      [
+       72.9188833,
+       19.1307915
+      ],
+      [
+       72.9188585,
+       19.1311676
+      ],
+      [
+       72.9187066,
+       19.131188
+      ],
+      [
+       72.9187327,
+       19.1307973
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L12",
+    "name": "Aerospace P2",
+    "capacity": 27,
+    "area_m2": 670,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1309861,
+    "lon": 72.9187953
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9162246,
+       19.1301318
+      ],
+      [
+       72.915987,
+       19.1299318
+      ],
+      [
+       72.9159405,
+       19.1296576
+      ],
+      [
+       72.9168417,
+       19.1296541
+      ],
+      [
+       72.9162246,
+       19.1301318
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L13",
+    "name": "Physics Dept Parking Lot",
+    "capacity": 113,
+    "area_m2": 2815,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1298438,
+    "lon": 72.9162485
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9175886,
+       19.1299682
+      ],
+      [
+       72.9177478,
+       19.1298373
+      ],
+      [
+       72.9178223,
+       19.1298895
+      ],
+      [
+       72.9176292,
+       19.1300484
+      ],
+      [
+       72.9175886,
+       19.1299682
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L14",
+    "name": "Chemistry Dept Parking",
+    "capacity": 9,
+    "area_m2": 233,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1299358,
+    "lon": 72.917697
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9150704,
+       19.1296104
+      ],
+      [
+       72.9153701,
+       19.1296005
+      ],
+      [
+       72.9153761,
+       19.1297193
+      ],
+      [
+       72.9150644,
+       19.1297542
+      ],
+      [
+       72.9150704,
+       19.1296104
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L15",
+    "name": "Gulmohar Parking",
+    "capacity": 19,
+    "area_m2": 467,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1296711,
+    "lon": 72.9152202
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9146925,
+       19.1295559
+      ],
+      [
+       72.9147366,
+       19.129566
+      ],
+      [
+       72.9146598,
+       19.1296976
+      ],
+      [
+       72.9146221,
+       19.129682
+      ],
+      [
+       72.9146925,
+       19.1295559
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L16",
+    "name": "Van Vihar Parking",
+    "capacity": 3,
+    "area_m2": 72,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1296254,
+    "lon": 72.9146778
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9143498,
+       19.1301985
+      ],
+      [
+       72.914316,
+       19.1300326
+      ],
+      [
+       72.9144086,
+       19.1300182
+      ],
+      [
+       72.9144221,
+       19.1299258
+      ],
+      [
+       72.9145986,
+       19.1299138
+      ],
+      [
+       72.9145753,
+       19.1300904
+      ],
+      [
+       72.9145258,
+       19.1302012
+      ],
+      [
+       72.9143498,
+       19.1301985
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L17",
+    "name": "ICICI Parking",
+    "capacity": 27,
+    "area_m2": 681,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1300544,
+    "lon": 72.9144566
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9146093,
+       19.1311779
+      ],
+      [
+       72.9147872,
+       19.1311897
+      ],
+      [
+       72.9148126,
+       19.1316699
+      ],
+      [
+       72.9146066,
+       19.1316617
+      ],
+      [
+       72.9146093,
+       19.1311779
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L18",
+    "name": "Hospital Parking",
+    "capacity": 43,
+    "area_m2": 1075,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1314248,
+    "lon": 72.9147039
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9148345,
+       19.1319137
+      ],
+      [
+       72.9148932,
+       19.131928
+      ],
+      [
+       72.9147251,
+       19.132276
+      ],
+      [
+       72.9146636,
+       19.1322523
+      ],
+      [
+       72.9148345,
+       19.1319137
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L19",
+    "name": "Convocation Parking",
+    "capacity": 11,
+    "area_m2": 278,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1320925,
+    "lon": 72.9147791
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9123362,
+       19.1334326
+      ],
+      [
+       72.9123582,
+       19.1334706
+      ],
+      [
+       72.9121883,
+       19.1335253
+      ],
+      [
+       72.9121734,
+       19.1334827
+      ],
+      [
+       72.9123362,
+       19.1334326
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L20",
+    "name": "Hostel 11 / Gymkhana",
+    "capacity": 4,
+    "area_m2": 89,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1334778,
+    "lon": 72.912264
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.9131332,
+       19.1359972
+      ],
+      [
+       72.9131375,
+       19.1360267
+      ],
+      [
+       72.912784,
+       19.1360421
+      ],
+      [
+       72.9127725,
+       19.1360084
+      ],
+      [
+       72.9131332,
+       19.1359972
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "L21",
+    "name": "Badminton / Swimming Pool Parking",
+    "capacity": 5,
+    "area_m2": 132,
+    "capacity_basis": "area / 25 m2 per car",
+    "capacity_verified": false,
+    "parking_type": "surface",
+    "access": "campus",
+    "fee": "",
+    "lat": 19.1360186,
+    "lon": 72.9129568
+   }
+  }
+ ]
+}
